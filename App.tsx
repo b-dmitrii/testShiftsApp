@@ -3,13 +3,13 @@ import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
 import Colors from '@src/styles/Colors';
 import Navigator from '@src/navigation/Navigator';
 
-function App(): JSX.Element {
+const App = (): JSX.Element => {
   return (
     <SafeAreaView style={styles.safeAreaView}>
       <Navigator />
     </SafeAreaView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   safeAreaView: {
