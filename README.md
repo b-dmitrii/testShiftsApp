@@ -1,79 +1,54 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Тестовое задание: React Native приложение (CLI)
 
-# Getting Started
+Создать небольшое приложение на **React Native (CLI, без Expo)**, которое показывает список доступных смен для подработки, полученных по геолокации пользователя.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+UI, организацию кода, структуру проекта и другие архитектурные решения кандидат выбирает самостоятельно.
 
-## Step 1: Start the Metro Server
+---
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+## Функциональные требования
 
-To start Metro, run the following command from the _root_ of your React Native project:
+1. При первом запуске запросить точную геолокацию пользователя.
+2. Получить список смен в городе, передав координаты пользователя в запрос.  
+   Пример запроса:  
+   [https://mobile.handswork.pro/api/shift...=38.987221](https://mobile.handswork.pro/api/shifts/map-list-unauthorized?latitude=45.039268&longitude=38.987221)
+3. Отобразить список смен с краткой информацией.
+4. По нажатию на элемент списка открыть экран с подробными данными выбранной смены.  
+   Данные для экрана деталей брать из ранее полученного списка (без повторного запроса, если нет необходимости обновления).
+5. Весь процесс разработки разбить на коммиты и опубликовать в публичном репозитории GitHub.
 
-```bash
-# using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
-```
+## Ограничения
 
-## Step 2: Start your Application
+- Не использовать Expo и аналогичные инструменты — только React Native CLI.
+- Допустимая реализация навигации, состояния, верстки — на усмотрение кандидата.
+- Для состояния предпочтительно использовать MobX.
+- Вёрстка должна демонстрировать оптимизацию и понимание работы с React.
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
+---
 
-### For Android
+## Описание данных (поля возвращаемого объекта смены)
 
-```bash
-# using npm
-npm run android
+- logo – ссылка на логотип нанимателя
+- address – адрес проведения смены
+- companyName – имя компании нанимателя
+- dateStartByCity – дата начала смены
+- timeStartByCity – время начала
+- timeEndByCity – время окончания
+- currentWorkers – сколько людей уже набрано (может быть больше требуемого)
+- planWorkers – сколько людей требуется
+- workTypes – наименование типа услуги
+- priceWorker – сумма выплаты за смену (в рублях)
+- customerFeedbacksCount – количество отзывов о клиенте
+- customerRating – рейтинг нанимателя (максимум 5)
 
-# OR using Yarn
-yarn android
-```
+---
 
-### For iOS
+## Требования к репозиторию
 
-```bash
-# using npm
-npm run ios
+- История коммитов должна отражать поэтапную реализацию.
+- Репозиторий открыт (public) на GitHub.
+- В корне репозитория файл README.md с описанием задания (можно использовать этот текст).
 
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
-
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
-
-## Step 3: Modifying your App
-
-Now that you have successfully run the app, let's modify it.
-
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
-
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
