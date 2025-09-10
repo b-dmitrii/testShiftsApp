@@ -13,7 +13,7 @@ class ShiftStore {
     makeAutoObservable(this);
   }
 
-  fetchLocationAndData = async () => {
+  getLocationAndData = async () => {
     this.isLoading = true;
     this.error = null;
 
@@ -24,30 +24,41 @@ class ShiftStore {
           longitude: pos.coords.longitude,
         };
 
-        try {
-          const response = await api.get(
-            `/shifts/map-list-unauthorized?latitude=${coords.latitude}&longitude=${coords.longitude}`,
-          );
-
-          runInAction(() => {
-            this.shift = response.data;
-            this.isLoading = false;
-          });
-        } catch (err: any) {
-          runInAction(() => {
-            this.error = err.message;
-            this.isLoading = false;
-          });
-        }
+        await this.getShifts(coords);
       },
-      err => {
+      async err => {
+        await this.getShifts(null);
         runInAction(() => {
-          this.error = err.message;
           this.isLoading = false;
         });
       },
       {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
     );
+  };
+
+  private getShifts = async (coords: ICoordinates | null) => {
+    const defaultCoord: ICoordinates = {
+      longitude: 38.987221,
+      latitude: 45.039268,
+    };
+
+    try {
+      const {data} = await api.get(
+        `/shifts/map-list-unauthorized?latitude=${
+          coords?.latitude ?? defaultCoord.latitude
+        }&longitude=${coords?.longitude ?? defaultCoord.longitude}`,
+      );
+
+      runInAction(() => {
+        this.shift = data.data;
+        this.isLoading = false;
+      });
+    } catch (err: any) {
+      runInAction(() => {
+        this.error = err.message;
+        this.isLoading = false;
+      });
+    }
   };
 }
 

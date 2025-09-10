@@ -1,4 +1,4 @@
-import {SafeAreaView, StyleSheet, Text, View} from 'react-native';
+import {SafeAreaView, StyleSheet} from 'react-native';
 
 import Colors from '@src/styles/Colors';
 import Navigator from '@src/navigation/Navigator';
